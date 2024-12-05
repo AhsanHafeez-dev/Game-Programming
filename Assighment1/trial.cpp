@@ -81,37 +81,37 @@ public:
         }
     const std::vector<Shape> & getShapes(){return shapes;}
 };
-int main()
-{
+// int main()
+// {
 
-    std::vector<sf::CircleShape> circles;
-    std::vector<sf::RectangleShape> rectangles;
-    int length, width;
+//     std::vector<sf::CircleShape> circles;
+//     std::vector<sf::RectangleShape> rectangles;
+//     int length, width;
 
-    loadConfigurationFromFile(circles, rectangles, length, width);
-    // std::cout << "Loading" << std::flush; // Flush buffer immediately
+//     loadConfigurationFromFile(circles, rectangles, length, width);
+//     // std::cout << "Loading" << std::flush; // Flush buffer immediately
 
-    // for (int i = 0; i < 5; ++i)
-    // {
-    //     std::this_thread::sleep_for(std::chrono::milliseconds(500));
-    //     std::cout << "." << std::flush; // Flush after each dot to show progress
-    // }
+//     // for (int i = 0; i < 5; ++i)
+//     // {
+//     //     std::this_thread::sleep_for(std::chrono::milliseconds(500));
+//     //     std::cout << "." << std::flush; // Flush after each dot to show progress
+//     // }
 
-    // std::cout << "\nDone!" << std::endl; // endl adds a newline and flushes the buffer
+//     // std::cout << "\nDone!" << std::endl; // endl adds a newline and flushes the buffer
 
-    // string name = "ahsan" + " " + "hafeez";
-    // std::string fname = "ahsan";
-    // std::string name = fname + " " + "hafeez";
-    // getNumber();  // linking error
+//     // string name = "ahsan" + " " + "hafeez";
+//     // std::string fname = "ahsan";
+//     // std::string name = fname + " " + "hafeez";
+//     // getNumber();  // linking error
 
-    // Shapes shapes;
-    // shapes.loadShapesFromFile();
+//     // Shapes shapes;
+//     // shapes.loadShapesFromFile();
 
-    std::cout << MIN(2, 3) << std::endl;
+//     std::cout << MIN(2, 3) << std::endl;
     
     
-    return 0;
-}
+//     return 0;
+// }
 
 void loadConfigurationFromFile(std::vector<sf::CircleShape> &circles, std::vector<sf::RectangleShape> &rectangles, int &a, int &ba){
     std::ifstream fin("config.txt");

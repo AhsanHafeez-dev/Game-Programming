@@ -1,8 +1,8 @@
 #pragma once
-#include "common.h"
-#include "Entity.h"
-#include "EntityManager.h"
 
+#include <random>
+#include "EntityManager.h"
+#include <fstream>
 struct PlayerConfig
 {
     int SR, CR, FR, FG, FB, OR, OG, OB, OT, V;
@@ -10,7 +10,7 @@ struct PlayerConfig
 };
 struct EnemyConfig
 {
-    int SR, CR, OR, OG, OB, OT, VMIN, VMAX, L;
+    int SR, CR, OR, OG, OB, OT, VMIN, VMAX, L,SI;
     float SMIN, SMAX;
 };
 struct BulletConfig
@@ -33,9 +33,32 @@ class Game
     int m_score = 0;
     int m_spawnInterval = 1000;
     int m_currentFrame = 0;
+    double m_window_width, m_window_height,m_window_fl,m_window_fs;
     sf::Clock m_clock;
-
     std::shared_ptr<Entity> m_player;
-    public:
-        void init(std::string &path);
+    void readGameConfigurationFromFile(std::string &path);
+
+public:
+    Game(std::string &path);
+    void update();
+    void sMovement();
+    void sCollision();
+    void sRender();
+    void sUserInput();
+    
+    void run();
+    double generateRandomNumber(double min, double max);
+    void sEnemySpawner();
+    void spawnSmallEnemies(std::shared_ptr<Entity>entity);
+    void spawnBullet(std::shared_ptr<Entity> entity,const Vector2 &mousePos);
+    void spawnSpecialWeapon(std::shared_ptr<Entity> entity);
+    void spawnPlayer();
 };
+
+
+
+
+
+
+
+

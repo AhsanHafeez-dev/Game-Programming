@@ -9,4 +9,3 @@ const std::string &Entity::getTag() const {return m_tag;}
 size_t Entity::getId() const {return m_id;}
 
 void Entity::destroy() {m_active = false;}
-int main() { return 0; }

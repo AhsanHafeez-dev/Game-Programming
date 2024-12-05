@@ -59,6 +59,7 @@
   "files.associations": {
     "ostream": "cpp",
     "thread": "cpp",
-    "iostream": "cpp"
+    "iostream": "cpp",
+    "memory": "cpp"
   }
 }

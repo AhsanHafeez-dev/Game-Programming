@@ -16,23 +16,30 @@ class CShape
 {
 public:
     sf::CircleShape shape;
-    CShape(float radius, int points, const sf::Color &fill, sf::Color outline, float thickness) : shape(radius, points)
+    CShape(float radius, int points, const sf::Color &fill, sf::Color outline, float thickness,float rotationAngle=0) 
+    :shape(radius, points)
     {
         shape.setFillColor(fill)                                                                                        ;
         shape.setOutlineColor(outline);
         shape.setOutlineThickness(thickness);
+        shape.setOrigin(radius, radius);
+        shape.setRotation(rotationAngle);
     }
 };
+
 class CCollision
 {
 public:
     float radius;
+    CCollision(float radius) : radius(radius) {}
 };
 class CScore
 {
 public:
     int score;
+    CScore(int score) : score(score) {}
 };
+
 class CInput
 {
 public:
@@ -44,6 +51,7 @@ public:
     bool specialWeapon = false;
     CInput() {}
 };
+
 
 class CLifespan
 {
